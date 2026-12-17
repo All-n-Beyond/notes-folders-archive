@@ -46,6 +46,14 @@ Every release also lists **Source code (zip)** and **Source code (tar.gz)**. Git
 Each course has two zips:
 
 - `<Course>.zip`: the slides, one PDF per lecture: `1.pdf`, `2.pdf`, `3.pdf`, ...
-- `<Course> PDFs.zip`: the handwritten notes, numbered to match: `H1.pdf`, `H2.pdf`, `H3.pdf`, ...
+- `<Course> PDFs.zip`: the handwritten notes, numbered to match, with the course code after the number: `H1la.pdf`, `H2la.pdf`, `H3la.pdf`, ...
 
-Lecture `n` is built from `n.pdf` and `Hn.pdf`, so the numbers must line up.
+Lecture `n` is built from `n.pdf` and `H<n><code>.pdf`, so the numbers must line up.
+
+Course codes:
+
+| Course | Code | Notes example |
+|---|---|---|
+| Linear Algebra | `la` | `H1la.pdf` |
+| Probability | `pr` | `H1pr.pdf` |
+| Operating System | `os` | `H1os.pdf` |
