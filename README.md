@@ -57,3 +57,7 @@ Course codes:
 | Linear Algebra | `la` | `H1la.pdf` |
 | Probability | `pr` | `H1pr.pdf` |
 | Operating System | `os` | `H1os.pdf` |
+
+## Exceptions
+
+- **Probability, lecture 13:** the handwritten notes come in two files, `H13pr.pdf` and `H13pr part 2.pdf`. The second part was first numbered `H14pr.pdf`, which pushed every later note one number too high. The old `H15pr.pdf` to `H20pr.pdf` were renumbered to `H14pr.pdf` to `H19pr.pdf`, so the notes now line up with slides `1.pdf` to `19.pdf`.
