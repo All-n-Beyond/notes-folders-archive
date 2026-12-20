@@ -1,15 +1,16 @@
 # notes-folders-archive
 
-Storage for ANB course creator lecture files that are too big to send in chat (the chat upload limit is 30 MB).
+Storage for ANB course creator files that are too big to send in chat (the chat upload limit is 30 MB).
 
 Each course has its own release, and every zip for that course goes in it, whatever its size. Upload every zip with its original name, for example `Linear Algebra.zip`. Don't rename it to fit a pattern.
 
 ## Courses so far
 
-| Course | Release | Slides | Handwritten notes |
-|---|---|---|---|
-| Linear Algebra | [`linear-algebra`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/linear-algebra) | `Linear Algebra.zip` | `Linear Algebra PDFs.zip` |
-| Probability | [`probability`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/probability) | `Probability.zip` | `Probability PDFs.zip` |
+| Course | Release | Zips |
+|---|---|---|
+| Linear Algebra | [`linear-algebra`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/linear-algebra) | `Linear Algebra.zip` (slides), `Linear Algebra PDFs.zip` (handwritten notes) |
+| Probability | [`probability`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/probability) | `Probability.zip` (slides), `Probability PDFs.zip` (handwritten notes) |
+| DSA | [`DSA`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/DSA) | `1_problem_list.zip`, `2_problem_details.zip`, `3_solutions.zip` (LeetCode problem set) |
 
 ## How to add a course
 
@@ -43,7 +44,9 @@ Every release also lists **Source code (zip)** and **Source code (tar.gz)**. Git
 
 ## What goes in
 
-Each course has two zips:
+### Lecture courses
+
+Each lecture course has two zips:
 
 - `<Course>.zip`: the slides, one PDF per lecture: `1.pdf`, `2.pdf`, `3.pdf`, ...
 - `<Course> PDFs.zip`: the handwritten notes, numbered to match, with the course code after the number: `H1la.pdf`, `H2la.pdf`, `H3la.pdf`, ...
@@ -58,7 +61,22 @@ Course codes:
 | Probability | `pr` | `H1pr.pdf` |
 | Operating System | `os` | `H1os.pdf` |
 
+### DSA
+
+DSA has no slides or handwritten notes. Its release holds a LeetCode problem set of 4,143 problems in three zips. Each problem's files are named after its number, padded to four digits, and its slug, for example `0001-two-sum`.
+
+- `1_problem_list.zip`: `problem_list/problems.csv` and `problems.json`, one entry per problem: number, title, difficulty, acceptance rate, topic tags, link, and whether it's premium and has an editorial.
+- `2_problem_details.zip`: `problem_details/0001-two-sum.json` and so on, one file per problem: description, examples, constraints, hints, starter code in each language, topic tags and similar questions.
+- `3_solutions.zip`: `solutions/json/0001-two-sum.json` and `solutions/markdown/0001-two-sum.md`, one of each per problem: the official editorial if there is one, and the 3 most-voted community solutions in each of Python, C++ and Java.
+
+Each folder also has a report with counts from the scrape: `report.json` in the problem list, `_report.json` in the other two.
+
 ## Exceptions
 
 - **Linear Algebra, lectures 1, 4 and 14:** there are no handwritten notes for these lectures, so `H1la.pdf`, `H4la.pdf` and `H14la.pdf` don't exist. These lectures have slides only.
 - **Probability, lecture 13:** the handwritten notes come in two files, `H13pr.pdf` and `H13pr part 2.pdf`. The second part was first numbered `H14pr.pdf`, which pushed every later note one number too high. The old `H15pr.pdf` to `H20pr.pdf` were renumbered to `H14pr.pdf` to `H19pr.pdf`, so the notes now line up with slides `1.pdf` to `19.pdf`.
+- **DSA, tag:** the tag is `DSA` in capitals, not lowercase like the other course tags.
+- **DSA, premium problems:** 795 of the 4,143 problems are premium-only. Their details file has the title, difficulty, tags and similar questions, but no description, examples, constraints, hints or starter code, and they have no community solutions.
+- **DSA, editorials:** 1,217 problems have the editorial text. Another 917 have a premium-only editorial, so only its title was saved. The other 2,009 have no editorial.
+- **DSA, community solutions:** some free problems have fewer than 3 solutions in a language, mostly database, JavaScript, pandas and shell problems. Six have none at all.
+- **DSA, solutions report:** `solutions/_report.json` lists 9 problems as failed: numbers 195, 196 and 198 to 204. Their files are in the zip and complete, so the report is out of date on this.
