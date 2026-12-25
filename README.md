@@ -11,6 +11,7 @@ Each course has its own release, and every zip for that course goes in it, whate
 | Linear Algebra | [`linear-algebra`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/linear-algebra) | `Linear Algebra.zip` (slides), `Linear Algebra PDFs.zip` (handwritten notes) |
 | Probability | [`probability`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/probability) | `Probability.zip` (slides), `Probability PDFs.zip` (handwritten notes) |
 | DSA | [`DSA`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/DSA) | `1_problem_list.zip`, `2_problem_details.zip`, `3_solutions.zip` (LeetCode problem set) |
+| DSA explainer | [`dsa-explainer-2026-12-26`](https://github.com/All-n-Beyond/notes-folders-archive/releases/tag/dsa-explainer-2026-12-26) | `contracts.zip`, `images.zip`, `MANIFEST.json` (input of the DSA Visual Explainer skill) |
 
 ## How to add a course
 
@@ -70,6 +71,16 @@ DSA has no slides or handwritten notes. Its release holds a LeetCode problem set
 - `3_solutions.zip`: `solutions/json/0001-two-sum.json` and `solutions/markdown/0001-two-sum.md`, one of each per problem: the official editorial if there is one, and the 3 most-voted community solutions in each of Python, C++ and Java.
 
 Each folder also has a report with counts from the scrape: `report.json` in the problem list, `_report.json` in the other two.
+
+### DSA explainer
+
+The input of the DSA Visual Explainer skill, exported from the ANB database (backend `DSA.md`, "Explainer export"). Each export is a new release, `dsa-explainer-<date>`. A published tag is never changed, so the skill can pin one. Every release has three files:
+
+- `contracts.zip`: `index.json` (one row per problem: id, title, difficulty, tags, picture counts, and whether the explainer can use it or why not), `input.schema.json` (the JSON Schema of one problem file) and `problems/0002-add-two-numbers.json` and so on. A problem file holds the problem and its C++ master solution.
+- `images.zip`: `images/<name>`, every picture the problem files name: the problem descriptions' pictures and the master solutions' diagrams, as SVG. Each name ends in the first 12 hex digits of the picture's sha256, and the problem file gives the full hash.
+- `MANIFEST.json`: the tag, the counts, and the sha256 and size of both zips.
+
+These files are made by `npm run dsa:export-contract` and `scripts/dsa-data/7_explainer_release.py` in the backend repository. Don't upload them by hand.
 
 ## Exceptions
 
